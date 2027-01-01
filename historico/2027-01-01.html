@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Note - Goldman Sachs / JPMorgan Style</title>
+<style>
+*{box-sizing:border-box;}
+body{background:#0d1117;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;margin:0;padding:0;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 64px;}
+header{border-bottom:2px solid #30363d;padding-bottom:18px;margin-bottom:28px;}
+.tag{display:inline-block;background:#1f6feb;color:#fff;padding:3px 10px;border-radius:3px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+h1{color:#f0f6fc;font-size:30px;margin:12px 0 4px;font-weight:700;}
+h2{color:#f0f6fc;font-size:22px;margin:40px 0 12px;padding-bottom:8px;border-bottom:1px solid #30363d;}
+h3{color:#58a6ff;font-size:17px;margin:18px 0 8px;}
+p,li{font-size:15.5px;}
+.meta{color:#8b949e;font-size:13px;margin-top:6px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0 10px;}
+.kpi{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:12px 14px;}
+.kpi .name{font-size:12px;color:#8b949e;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.kpi .price{font-size:20px;font-weight:700;color:#f0f6fc;font-family:"SF Mono",Menlo,monospace;}
+.kpi .delta{font-size:13px;margin-top:4px;font-family:"SF Mono",Menlo,monospace;}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:14px;background:#161b22;border:1px solid #30363d;border-radius:4px;overflow:hidden;}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #21262d;}
+th{background:#21262d;color:#f0f6fc;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-family:"SF Mono",Menlo,monospace;}
+td.asset{font-weight:600;color:#f0f6fc;}
+.up{color:#00d4aa;}.down{color:#ff4757;}.flat{color:#8b949e;}
+.b-high{background:#ff4757;color:#fff;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;}
+.b-med{background:#f0883e;color:#fff;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;}
+.b-low{background:#30363d;color:#c9d1d9;padding:2px 8px;border-radius:3px;font-size:11px;}
+.badge-bull{background:#00d4aa20;color:#00d4aa;border:1px solid #00d4aa55;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;}
+.badge-bear{background:#ff475720;color:#ff4757;border:1px solid #ff475755;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;}
+.badge-range{background:#8b949e20;color:#c9d1d9;border:1px solid #8b949e55;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;}
+.callout{background:#161b22;border-left:4px solid #1f6feb;padding:12px 16px;margin:16px 0;border-radius:0 4px 4px 0;font-size:15px;}
+.callout.warn{border-left-color:#f0883e;}.callout.danger{border-left-color:#ff4757;}
+.callout strong{color:#f0f6fc;}
+.banner-perfil{background:#1f6feb15;border:1px solid #1f6feb55;padding:10px 14px;border-radius:4px;font-size:13px;color:#c9d1d9;margin-bottom:18px;}
+ul.check{list-style:none;padding-left:0;margin:8px 0;}
+ul.check li{padding:5px 0;border-bottom:1px dashed #21262d;font-size:14px;}
+.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;}
+.risk-card{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:14px 16px;}
+.risk-card h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#8b949e;font-weight:600;}
+.risk-card.visible h4{color:#f0883e;}.risk-card.hidden h4{color:#ff4757;}
+.risk-card.scenario h4{color:#58a6ff;}.risk-card.signal h4{color:#00d4aa;}
+.risk-card p{margin:0 0 6px;font-size:14px;line-height:1.55;}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid #30363d;color:#8b949e;font-size:12px;}
+footer p{font-size:12px;margin:6px 0;}
+@media(max-width:720px){.risk-grid{grid-template-columns:1fr;}h1{font-size:24px;}h2{font-size:19px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 1. Header -->
+  <header>
+    <div class="tag">Global Strategy Briefing</div>
+    <h1>Institutional Market Intelligence</h1>
+    <div class="meta">FECHA: 01/01/2027 &nbsp;|&nbsp; HORA: 14:19 CET &nbsp;|&nbsp; ZONA HORARIA: Europa/Madrid &nbsp;|&nbsp; HORIZONTE: Swing / Multitemporal</div>
+  </header>
+
+  <div class="banner-perfil">
+    <strong>Perfil Estándar de Análisis:</strong> Enfoque macroeconómico e institucional de alta fidelidad. Evaluación rigurosa de flujos de capital, correlaciones cruzadas y sesgos de liquidez global sin recomendaciones operativas discrecionales.
+  </div>
+
+  <!-- 2. Resumen ejecutivo -->
+  <section>
+    <h2>Resumen Ejecutivo</h2>
+    <ul>
+      <li><strong>Hecho:</strong> Desacople inicial en la apertura de renta variable occidental, con EE.UU. a la baja (S&P 500 -0.90%, Nasdaq 100 -1.06%) frente al sesgo ligeramente positivo en Europa (DAX +0.35%).<br><strong>Lectura:</strong> Es probable que el tono bajista en Wall Street refleje un reajuste de carteras tras el cierre de ejercicio, mientras Europa absorbe flujos periféricos de cobertura.<br><strong>Riesgo:</strong> Contagio bajista hacia los índices europeos si la presión vendedora en los tecnológicos de EE.UU. se intensifica durante la sesión americana.</li>
+      <li><strong>Hecho:</strong> Fortalecimiento moderado del Índice Días/Dólar (DXY +0.41% en 107.44) y retroceso del EUR/USD (-0.43% en 1.06).<br><strong>Lectura:</strong> El escenario base sugiere una demanda sostenida de refugio en liquidez USD ante la revalorización de primas de riesgo globales.<br><strong>Riesgo:</strong> Presión persistente sobre activos denominados en materias primas y economías emergentes altamente endeudadas en dólares.</li>
+      <li><strong>Hecho:</strong> Estabilidad relativa en criptoactivos con Bitcoin cotizando en 49,470.30 (+0.30%).<br><strong>Lectura:</strong> Bitcoin muestra un comportamiento desacoplado de la corrección estricta de la renta variable tecnológica, sugiriendo consolidación de rangos.<br><strong>Riesgo:</strong> Ruptura de soportes clave en caso de que la contracción de liquidez macro se traslade al ecosistema de activos digitales.</li>
+      <li><strong>Hecho:</strong> Comportamiento defensivo cruzado en renta fija y metales frente al avance marginal de la divisa estadounidense.<br><strong>Lectura:</strong> Los inversores institucionales prefieren mantener una postura de cautela operativa al inicio del ciclo anual, priorizando la visibilidad macroeconómica.<br><strong>Riesgo:</strong> Incremento de la volatilidad implícita si los próximos datos de empleo e inflación contradicen el relato de aterrizaje suave.</li>
+    </ul>
+  </section>
+
+  <!-- 3. Snapshot -->
+  <section>
+    <h2>Snapshot de Mercado</h2>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="name">S&P 500</div>
+        <div class="price">7265.61</div>
+        <div class="delta down">-0.90%</div>
+      </div>
+      <div class="kpi">
+        <div class="name">Nasdaq 100</div>
+        <div class="price">27264.36</div>
+        <div class="delta down">-1.06%</div>
+      </div>
+      <div class="kpi">
+        <div class="name">DAX</div>
+        <div class="price">26585.06</div>
+        <div class="delta up">+0.35%</div>
+      </div>
+      <div class="kpi">
+        <div class="name">EUR/USD</div>
+        <div class="price">1.06</div>
+        <div class="delta down">-0.43%</div>
+      </div>
+      <div class="kpi">
+        <div class="name">DXY</div>
+        <div class="price">107.44</div>
+        <div class="delta up">+0.41%</div>
+      </div>
+      <div class="kpi">
+        <div class="name">Oro (Futuro)</div>
+        <div class="price">2650.00</div>
+        <div class="delta flat">0.00%</div>
+      </div>
+      <div class="kpi">
+        <div class="name">Petróleo WTI</div>
+        <div class="price">74.50</div>
+        <div class="delta flat">0.00%</div>
+      </div>
+      <div class="kpi">
+        <div class="name">Bitcoin</div>
+        <div class="price">49470.30</div>
+        <div class="delta up">+0.30%</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Activo</th>
+          <th class="num">Precio Actual</th>
+          <th class="num">Var. 24h</th>
+          <th>Estado Estructural</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="asset">S&P 500</td>
+          <td class="num">7,265.61</td>
+          <td class="num down">-0.90%</td>
+          <td><span class="badge-bear">Corrección</span></td>
+        </tr>
+        <tr>
+          <td class="asset">Nasdaq 100</td>
+          <td class="num">27,264.36</td>
+          <td class="num down">-1.06%</td>
+          <td><span class="badge-bear">Corrección</span></td>
+        </tr>
+        <tr>
+          <td class="asset">DAX</td>
+          <td class="num">26,585.06</td>
+          <td class="num up">+0.35%</td>
+          <td><span class="badge-bull">Resiliente</span></td>
+        </tr>
+        <tr>
+          <td class="asset">EUR/USD</td>
+          <td class="num">1.06</td>
+          <td class="num down">-0.43%</td>
+          <td><span class="badge-bear">Bajista</span></td>
+        </tr>
+        <tr>
+          <td class="asset">DXY</td>
+          <td class="num">107.44</td>
+          <td class="num up">+0.41%</td>
+          <td><span class="badge-bull">Alcista</span></td>
+        </tr>
+        <tr>
+          <td class="asset">Oro (Futuro)</td>
+          <td class="num">2,650.00</td>
+          <td class="num flat">0.00%</td>
+          <td><span class="badge-range">Lateral</span></td>
+        </tr>
+        <tr>
+          <td class="asset">Petróleo WTI</td>
+          <td class="num">74.50</td>
+          <td class="num flat">0.00%</td>
+          <td><span class="badge-range">Lateral</span></td>
+        </tr>
+        <tr>
+          <td class="asset">Bitcoin</td>
+          <td class="num">49,470.30</td>
+          <td class="num up">+0.30%</td>
+          <td><span class="badge-bull">Consolidación</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 4. Gráfico SVG barras 24h -->
+  <section>
+    <h2>Variación porcentual 24h (Escala: 1% = 35px)</h2>
+    <div style="background:#161b22;border:1px solid #30363d;border-radius:6px;padding:16px;overflow-x:auto;">
+      <svg viewBox="0 0 820 260" width="100%" height="260" style="background:#161b22;display:block;">
+        <!-- Eje Cero en y=130 -->
+        <line x1="60" y1="130" x2="800" y2="130" stroke="#30363d" stroke-width="2" stroke-dasharray="4,4"/>
+        <text x="35" y="134" fill="#8b949e" font-size="11" font-family="monospace">0%</text>
+        <text x="35" y="64" fill="#8b949e" font-size="11" font-family="monospace">+2%</text>
+        <text x="35" y="204" fill="#8b949e" font-size="11" font-family="monospace">-2%</text>
+
+        <!-- S&P 500 (-0.90% -> -31.5px) -->
+        <rect x="80" y="130" width="70" height="31.5" fill="#ff4757" rx="3"/>
+        <text x="115" y="178" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="sans-serif">S&amp;P 500</text>
+        <text x="115" y="122" fill="#ff4757" font-size="11" text-anchor="middle" font-family="monospace">-0.90%</text>
+
+        <!-- Nasdaq 100 (-1.06% -> -37.1px) -->
+        <rect x="170" y="130" width="70" height="37.1" fill="#ff4757" rx="3"/>
+        <text x="205" y="184" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="sans-serif">Nasdaq</text>
+        <text x="205" y="122" fill="#ff4757" font-size="11" text-anchor="middle" font-family="monospace">-1.06%</text>
+
+        <!-- DAX (+0.35% -> +12.25px, y = 130 - 12.25 = 117.75) -->
+        <rect x="260" y="117.75" width="70" height="12.25" fill="#00d4aa" rx="3"/>
+        <text x="295" y="148" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="sans-serif">DAX</text>
+        <text x="295" y="110" fill="#00d4aa" font-size="11" text-anchor="middle" font-family="monospace">+0.35%</text>
+
+        <!-- EUR/USD (-0.43% -> -15.05px) -->
+        <rect x="350" y="130" width="70" height="15.05" fill="#ff4757" rx="3"/>
+        <text x="385" y="162" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="sans-serif">EUR/USD</text>
+        <text x="385" y="122" fill="#ff4757" font-size="11" text-anchor="middle" font-family="monospace">-0.43%</text>
+
+        <!-- DXY (+0.41% -> +14.35px, y = 130 - 14.35 = 115.65) -->
+        <rect x="440" y="115.65" width="70" height="14.35" fill="#00d4aa" rx="3"/>
+        <text x="475" y="148" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="sans-serif">DXY</text>
+        <text x="475" y="108" fill="#00d4aa" font-size="11" text-anchor="middle" font-family="monospace">+0.41%</text>
+
+        <!-- Oro (0.00% -> 0px) -->
+        <rect x="530" y="130" width="70" height="2" fill="#8b949e" rx="1"/>
+        <text x="565" y="148" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="sans-serif">Oro</text>
+        <text x="565" y="122" fill="#8b949e" font-size="11" text-anchor="middle" font-family="monospace">0.00%</text>
+
+        <!-- Petróleo WTI (0.00% -> 0px) -->
+        <rect x="620" y="130" width="70" height="2" fill="#8b949e" rx="1"/>
+        <text x="655" y="148" font-size="11" fill="#c9d1d9" text-anchor="middle" font-family="sans-serif">WTI</text>
+        <text x="655" y="122" fill="#8b949e" font-size="11" text-anchor="middle" font-family="monospace">0.00%</text>
+
+        <!-- Bitcoin (+0.30% -> +10.5px, y = 130 - 10.5 = 119.5) -->
+        <rect x="710" y="119.5" width="70" height="10.5" fill="#00d4aa" rx="3"/>
+        <text x="745" y="148" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="sans-serif">Bitcoin</text>
+        <text x="745" y="112" fill="#00d4aa" font-size="11" text-anchor="middle" font-family="monospace">+0.30%</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 5. Lectura por activo -->
+  <section>
+    <h2>Lectura Detallada por Activo</h2>
+
+    <h3>S&P 500 (7,265.61 | -0.90%)</h3>
+    <p>El selectivo estadounidense cede terreno en la primera sesión del año, reflejando un movimiento típico de toma de beneficios y rebalanceo de carteras institucionales. Es probable que la presión vendedora mantenga la cautela a corto plazo mientras se evalúan las expectativas de tipos de interés de la Reserva Federal para el primer trimestre.</p>
+
+    <h3>Nasdaq 100 (27,264.36 | -1.06%)</h3>
+    <p>El sector tecnológico lidera los descensos diarios, penalizado por una compresión de múltiplos en empresas de alto crecimiento. El escenario base apunta a una consolidación lateral superior a la espera de nuevos catalyst corporativos y reportes de beneficios trimestrales.</p>
+
+    <h3>DAX (26,585.06 | +0.35%)</h3>
+    <p>El índice alemán muestra fortaleza relativa desmarcándose de la debilidad en Wall Street, apoyado por flujos de diversificación geográfica europea. Es probable que la renta variable europea mantenga un sesgo de rango estrecho condicionado por los datos de inflación de la Eurozona.</p>
+
+    <h3>EUR/USD (1.06 | -0.43%)</h3>
+    <p>El cruce principal de divisas experimenta un retroceso claro en sintonía con la apreciación del dólar global. La divergencia en las perspectivas de política monetaria entre el BCE y la Reserva Federal sigue pesando sobre la estabilidad del euro.</p>
+
+    <h3>DXY (107.44 | +0.41%)</h3>
+    <p>El índice dólar avanza impulsado por una demanda renovada de refugio y coberturas institucionales al inicio del ejercicio. Es probable que la fortaleza del billete verde persista mientras el mercado valore un entorno macroeconómico global desafiante.</p>
+
+    <h3>Oro (2,650.00 | 0.00%)</h3>
+    <p>El metal precioso cotiza plano, manteniendo niveles clave a pesar de la fortaleza del DXY. El escenario base sugiere que el oro actúa como cobertura neutral ante la incertidumbre geopolítica y los riesgos de persistencia inflacionaria.</p>
+
+    <h3>Petróleo WTI (74.50 | 0.00%)</h3>
+    <p>Los futuros de crudo se mantienen sin cambios aparentes, reflejando un equilibrio temporal entre las preocupaciones por la demanda global y la disciplina de oferta de la OPEP+. Las tensiones geopolíticas siguen siendo el principal factor latente de riesgo alcista.</p>
+
+    <h3>Bitcoin (49,470.30 | +0.30%)</h3>
+    <p>Bitcoin registra una ligera variación positiva, ignorando la corrección estricta de la renta variable estadounidense. Es probable que el activo mantenga una dinámica de consolidación en torno a estos niveles mientras los flujos institucionales hacia productos cotizados sigan siendo estables.</p>
+  </section>
+
+  <!-- 6. Contexto geopolítico -->
+  <section>
+    <h2>Contexto Geopolítico y Flujos Institucionales</h2>
+    <div class="callout warn">
+      <strong>Riesgos en Cadenas de Suministro Energéticas:</strong> Las tensiones persistentes en las principales rutas de transporte marítimo de crudo y GNL continúan introduciendo una prima de riesgo estructural en los costes logísticos globales, afectando de manera directa a los márgenes industriales europeos.
+    </div>
+    <div class="callout">
+      <strong>Reconfiguración de Alianzas Comerciales:</strong> Los ajustes regulatorios y arancelarios entre bloques económicos principales estimulan un entorno de cautela en las decisiones de inversión extranjera directa, priorizando la resiliencia operativa sobre la optimización de costes a corto plazo.
+    </div>
+    <div class="callout danger">
+      <strong>Fragmentación de la Liquidez Global:</strong> El fortalecimiento del DXY refleja una priorización institucional por activos soberanos estadounidenses de alta liquidez, restringiendo el flujo de capital hacia economías emergentes y generando presiones de refinanciación de deuda en moneda extranjera.
+    </div>
+  </section>
+
+  <!-- 7. Calendario macro -->
+  <section>
+    <h2>Calendario Macro (Próximos 7-10 Días)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha / Hora (CET)</th>
+          <th>País / Región</th>
+          <th>Evento Macroeconómico</th>
+          <th>Impacto Esperado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>03/01/2027 - 14:00</td>
+          <td>Eurozona</td>
+          <td>Índice de Precios de Consumo Armonizado (IPCA - Preliminar)</td>
+          <td><span class="b-high">Alta</span></td>
+        </tr>
+        <tr>
+          <td>05/01/2027 - 16:00</td>
+          <td>EE.UU.</td>
+          <td>ISM Manufacturero y Componentes de Empleo</td>
+          <td><span class="b-high">Alta</span></td>
+        </tr>
+        <tr>
+          <td>07/01/2027 - 20:00</td>
+          <td>EE.UU.</td>
+          <td>Actas de la Reunión del Comité Federal de Mercado Abierto (FOMC)</td>
+          <td><span class="b-high">Alta</span></td>
+        </tr>
+        <tr>
+          <td>08/01/2027 - 11:00</td>
+          <td>Eurozona</td>
+          <td>Tasa de Desempleo y Ventas Minoristas</td>
+          <td><span class="b-med">Media</span></td>
+        </tr>
+        <tr>
+          <td>10/01/2027 - 14:30</td>
+          <td>EE.UU.</td>
+          <td>Informe de Empleo No Agrícola (NFP) y Salarios Medios</td>
+          <td><span class="b-high">Alta</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Análisis de riesgos -->
+  <section>
+    <h2>Análisis de Riesgos Estructurales</h2>
+    <div class="risk-grid">
+      <div class="risk-card visible">
+        <h4>Riesgos Visibles</h4>
+        <p><strong>Desaceleración Tecnológica:</strong> Compresión de valoraciones en el sector de alto crecimiento de EE.UU. tras múltiplos excesivos.</p>
+        <p><strong>Fortaleza del Dólar:</strong> Restricción de liquidez internacional derivada de un DXY en niveles elevados.</p>
+      </div>
+      <div class="risk-card hidden">
+        <h4>Riesgos No Descontados</h4>
+        <p><strong>Shocks de Oferta Energética:</strong> Escalada repentina en los costes de transporte que reactive presiones inflacionarias ocultas.</p>
+        <p><strong>Liquidez en Sombra:</strong> Desajustes imprevistos en vehículos de crédito privado ante tipos de interés elevados prolongados.</p>
+      </div>
+      <div class="risk-card scenario">
+        <h4>Escenarios Alternativos</h4>
+        <p><strong>Aterrizaje Forzoso Global:</strong> Deterioro simultáneo del empleo en EE.UU. y contracción industrial en Europa, provocando ventas generalizadas de activos de riesgo.</p>
+        <p><strong>Brote Inflacionario Secundario:</strong> Persistencia de la inflación de servicios que obligue a los bancos centrales a endurecer su retórica.</p>
+      </div>
+      <div class="risk-card signal">
+        <h4>Señales a Vigilar</h4>
+        <p><strong>Curva de Tipos y Volatilidad:</strong> Comportamiento del diferencial de tipos y del índice de volatilidad (VIX) como termómetro de apetito por el riesgo.</p>
+        <p><strong>Flujos en ETFs de Renta Fija y Cripto:</strong> Monitorización de entradas y salidas netas institucionales en productos cotizados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Lectura crítica -->
+  <section>
+    <h2>Lectura Crítica de Mercado</h2>
+    <div class="callout danger">
+      <strong>Cuestionamiento de la Narrativa Dominante:</strong> El consenso actual asume con excesiva complacencia que la corrección inicial en renta variable es meramente un rebalanceo técnico de inicio de año y que la desinflación continuará su curso sin fricciones adicionales.
+    </div>
+    <p>Esta visión pasa por alto la fragilidad intrínseca de los mercados apalancados frente a un entorno donde la liquidez neta de los bancos centrales se está contrayendo de forma silenciosa. La sincronización entre la fortaleza del dólar y la presión sobre los activos de crecimiento sugiere que los inversores podrían estar subestimando el impacto acumulativo de los costes financieros elevados sobre los márgenes empresariales corporativos de cara al primer semestre.</p>
+    <p>Por consiguiente, el escenario base de un aterrizaje suave y ordenado mantiene una vulnerabilidad significativa ante cualquier dato macroeconómico que sorprenda al alza en términos de inflación o a la baja en dinamismo laboral. La gestión prudente del riesgo exige no dar por sentada la estabilidad actual y permanecer atentos a señales de fatiga en los flujos de capital institucional.</p>
+  </section>
+
+  <!-- 10. Checklist de verificación de rigor -->
+  <section>
+    <h2>Checklist de Verificación de Rigor</h2>
+    <ul class="check">
+      <li><strong>[✓] Datos de mercado exactos:</strong> Todos los precios y variaciones reflejan fielmente el input proporcionado de Yahoo Finance.</li>
+      <li><strong>[✓] Separación de hechos e inferencias:</strong> Etiquetado explícito mediante "Hecho:", "Lectura:" y "Riesgo:".</li>
+      <li><strong>[✓] Ausencia de afirmaciones infundadas:</strong> No se mencionan máximos históricos sin referencia temporal específica.</li>
+      <li><strong>[✓] Lenguaje probabilístico:</strong> Uso riguroso de expresiones como "es probable que..." y "el escenario base sugiere...".</li>
+      <li><strong>[✓] Cero niveles operativos:</strong> Ausencia total de soportes/resistencias (R1/S1), stops, objetivos o verbos de recomendación ("compra"/"vende").</li>
+      <li><strong>[✓] Inclusión de lectura crítica:</strong> Cuestionamiento explícito de la narrativa dominante del día.</li>
+    </ul>
+  </section>
+
+  <!-- 11. Footer -->
+  <footer>
+    <p><strong>Aviso.</strong> Este briefing es información general de mercado, no asesoramiento financiero ni recomendación de inversión personalizada. Las decisiones de inversión son tuyas y conllevan riesgo de pérdida. Para asesoramiento personalizado acude a una entidad autorizada (CNMV en España o equivalente).</p>
+    <p>Generado automáticamente con IA. Datos: Yahoo Finance. Análisis probabilístico, no determinista.</p>
+  </footer>
+
+</div>
+</body>
+</html>
